@@ -54,6 +54,11 @@ cd Uni-NaVid
 pip install --upgrade pip  # enable PEP 660 support
 pip install -e .
 ```
+If your environment resolves `numpy>=2`, downgrade it after installation because the current
+`deepspeed`/`bitsandbytes` stack used by Uni-NaVid still expects NumPy 1.x:
+```
+pip install "numpy<2"
+```
 Finall, install the flash-attn package:
 ```
 pip install flash-attn==2.5.9.post1
